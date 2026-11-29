@@ -63,17 +63,17 @@ export default function Users() {
         </form>
       )}
 
-      <div className="table-wrap">
+      <div className="table-wrap tabella-schede">
         <table>
           <thead><tr><th>Nome</th><th>Email</th><th>Tipo</th><th>Stato</th><th /></tr></thead>
           <tbody>
             {users.map((u) => (
               <tr key={u._id}>
-                <td>{u.nome} {u.cognome}</td>
-                <td>{u.email}</td>
-                <td>{NOMI[u.ruolo] || u.ruolo}</td>
-                <td><span className={`chip ${u.attivo ? 'ok' : 'warn'}`}>{u.attivo ? 'Attivo' : 'Disattivato'}</span></td>
-                <td className="right">
+                <td data-label="Nome" className="titolo">{u.nome} {u.cognome}</td>
+                <td data-label="Email" className="lungo">{u.email}</td>
+                <td data-label="Tipo">{NOMI[u.ruolo] || u.ruolo}</td>
+                <td data-label="Stato"><span className={`chip ${u.attivo ? 'ok' : 'warn'}`}>{u.attivo ? 'Attivo' : 'Disattivato'}</span></td>
+                <td className="right azioni">
                   {modificabile(u) && <button className="ghost" onClick={() => { setErr(''); setEdit({ ...u, password: '' }); }}>Modifica</button>}
                   {u._id !== me._id && modificabile(u) && <button className="ghost danger" onClick={() => elimina(u)}>Elimina</button>}
                 </td>

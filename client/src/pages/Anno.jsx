@@ -200,14 +200,15 @@ export default function Anno() {
 
       <h2 style={{ marginTop: '2rem' }}>Anni archiviati</h2>
       {!dati.stagioni.length ? <p className="empty">Nessun anno archiviato finora.</p> : (
-        <div className="table-wrap">
+        <div className="table-wrap tabella-schede">
           <table>
             <thead><tr><th>Anno</th><th>Archiviato il</th><th>Iscritti</th><th>Incassato</th><th>Da</th></tr></thead>
             <tbody>
               {dati.stagioni.map((s) => (
                 <tr key={s._id}>
-                  <td>{s.nome}</td><td>{dataIt(s.chiusaIl)}</td><td>{s.iscrittiArchiviati}</td><td>{euro(s.totaleIncassato)}</td>
-                  <td>{s.chiusaDa ? `${s.chiusaDa.nome} ${s.chiusaDa.cognome}`.trim() : '—'}</td>
+                  <td data-label="Anno" className="titolo">{s.nome}</td><td data-label="Archiviato il">{dataIt(s.chiusaIl)}</td>
+                  <td data-label="Iscritti">{s.iscrittiArchiviati}</td><td data-label="Incassato">{euro(s.totaleIncassato)}</td>
+                  <td data-label="Da">{s.chiusaDa ? `${s.chiusaDa.nome} ${s.chiusaDa.cognome}`.trim() : '—'}</td>
                 </tr>
               ))}
             </tbody>

@@ -116,18 +116,18 @@ export default function Evento() {
 
       <h2 style={{ marginTop: '1.75rem' }}>Movimenti</h2>
       {!righe.length ? <p className="empty">Nessun movimento registrato.</p> : (
-        <div className="table-wrap">
+        <div className="table-wrap tabella-schede">
           <table>
             <thead><tr><th>Data</th><th>Tipo</th><th>Descrizione</th><th className="num">Importo</th><th className="num">Saldo progressivo</th><th /></tr></thead>
             <tbody>
               {righe.map((v) => (
                 <tr key={v._id} className={editId === v._id ? 'editing' : ''}>
-                  <td>{dataIt(v.data)}</td>
-                  <td><span className={`chip ${v.tipo === 'entrata' ? 'ok' : 'warn'}`}>{v.tipo === 'entrata' ? 'Entrata' : 'Uscita'}</span></td>
-                  <td>{v.descrizione || <span className="muted">—</span>}</td>
-                  <td className={`num ${v.tipo === 'entrata' ? 'money-in' : 'money-out'}`}>{v.tipo === 'entrata' ? '+' : '−'} {euro(v.importo)}</td>
-                  <td className="num">{euro(v.progressivo)}</td>
-                  <td className="right"><button className="ghost" onClick={() => modifica(v)}>Modifica</button><button className="ghost danger" onClick={() => eliminaVoce(v)}>Elimina</button></td>
+                  <td data-label="Data">{dataIt(v.data)}</td>
+                  <td data-label="Tipo"><span className={`chip ${v.tipo === 'entrata' ? 'ok' : 'warn'}`}>{v.tipo === 'entrata' ? 'Entrata' : 'Uscita'}</span></td>
+                  <td data-label="Descrizione" className="lungo">{v.descrizione || <span className="muted">—</span>}</td>
+                  <td data-label="Importo" className={`num ${v.tipo === 'entrata' ? 'money-in' : 'money-out'}`}>{v.tipo === 'entrata' ? '+' : '−'} {euro(v.importo)}</td>
+                  <td data-label="Saldo progressivo" className="num">{euro(v.progressivo)}</td>
+                  <td className="right azioni"><button className="ghost" onClick={() => modifica(v)}>Modifica</button><button className="ghost danger" onClick={() => eliminaVoce(v)}>Elimina</button></td>
                 </tr>
               ))}
             </tbody>

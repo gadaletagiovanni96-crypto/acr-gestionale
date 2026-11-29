@@ -93,7 +93,7 @@ function Contenuto() {
             </div>
           </header>
           {!g.ragazzi.length ? <p className="empty small">Nessun ragazzo in questo gruppo.</p> : (
-            <div className="table-wrap tabella-gruppo">
+            <div className="table-wrap tabella-gruppo tabella-schede schede-tablet">
               <table>
                 <thead>
                   <tr><th>N.</th><th>Cognome</th><th>Nome</th><th>Data di nascita</th><th>Luogo di nascita</th><th>Via</th><th>Telefono genitore</th><th>Iscrizione</th><th>Fratelli</th></tr>
@@ -101,15 +101,15 @@ function Contenuto() {
                 <tbody>
                   {g.ragazzi.map((r, i) => (
                     <tr key={r._id}>
-                      <td className="nowrap">{i + 1}</td>
-                      <td><Link to={`/iscritti/${r._id}`}><strong>{r.cognome}</strong></Link></td>
-                      <td><Link to={`/iscritti/${r._id}`}>{r.nome}</Link></td>
-                      <td className="nowrap">{dataIt(r.dataNascita)}</td>
-                      <td>{r.luogoNascita || '—'}</td>
-                      <td>{[r.indirizzo, r.citta].filter(Boolean).join(', ') || '—'}</td>
-                      <td className="nowrap">{r.telefonoGenitore ? <a href={`tel:${r.telefonoGenitore.replace(/\s/g, '')}`}>{r.telefonoGenitore}</a> : '—'}</td>
-                      <td className="nowrap"><span className={`chip ${r.iscritto ? 'ok' : r.stato === 'Non iscritto' ? 'no' : 'warn'}`}>{r.stato}</span></td>
-                      <td>
+                      <td className="nowrap numero">{i + 1}</td>
+                      <td className="titolo"><Link to={`/iscritti/${r._id}`}><strong>{r.cognome}</strong></Link></td>
+                      <td className="titolo-nome"><Link to={`/iscritti/${r._id}`}>{r.nome}</Link></td>
+                      <td data-label="Data di nascita" className="nowrap">{dataIt(r.dataNascita)}</td>
+                      <td data-label="Luogo di nascita">{r.luogoNascita || '—'}</td>
+                      <td data-label="Via" className="lungo">{[r.indirizzo, r.citta].filter(Boolean).join(', ') || '—'}</td>
+                      <td data-label="Telefono genitore" className="nowrap">{r.telefonoGenitore ? <a href={`tel:${r.telefonoGenitore.replace(/\s/g, '')}`}>{r.telefonoGenitore}</a> : '—'}</td>
+                      <td data-label="Iscrizione" className="nowrap"><span className={`chip ${r.iscritto ? 'ok' : r.stato === 'Non iscritto' ? 'no' : 'warn'}`}>{r.stato}</span></td>
+                      <td data-label="Fratelli" className="lungo">
                         {r.fratelli.length ? r.fratelli.map((f) => (
                           <div className="sib-line" key={f._id}>
                             <Link to={`/iscritti/${f._id}`}><strong>{f.nome} {f.cognome}</strong></Link> <span className="chip sib">{f.gruppo}</span>
