@@ -1,7 +1,12 @@
+// Indirizzo del server. Vuoto = stesso sito della pagina (come oggi).
+// Se la pagina è pubblicata a parte (Static Site di Render), VITE_API_URL contiene l'indirizzo del server.
+export const SERVER = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API = SERVER + '/api';
+
 export const getToken = () => localStorage.getItem('acr_token');
 
 async function request(method, url, body) {
-  const res = await fetch('/api' + url, {
+  const res = await fetch(API + url, {
     method,
     headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -52,7 +57,7 @@ export function parametriFiltri(filtro) {
 // Scarica il PDF degli elenchi con gli stessi filtri della pagina
 export async function scaricaPdf(filtro, extra = {}) {
   const p = parametriFiltri({ ...filtro, ...extra });
-  const res = await fetch('/api/members/pdf?' + p, { headers: { Authorization: `Bearer ${getToken()}` } });
+  const res = await fetch(API + '/members/pdf?' + p, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
     const d = await res.json().catch(() => null);
     throw new Error(d?.message || 'Impossibile creare il PDF');
@@ -67,7 +72,7 @@ export async function scaricaPdf(filtro, extra = {}) {
 
 export async function scaricaExcel(filtro) {
   const p = parametriFiltri(filtro);
-  const res = await fetch('/api/members/xlsx?' + p, { headers: { Authorization: `Bearer ${getToken()}` } });
+  const res = await fetch(API + '/members/xlsx?' + p, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
     const d = await res.json().catch(() => null);
     throw new Error(d?.message || 'Impossibile creare il foglio Excel');
@@ -81,7 +86,7 @@ export async function scaricaExcel(filtro) {
 }
 
 export async function scarica(percorso, nomePredefinito) {
-  const res = await fetch('/api' + percorso, { headers: { Authorization: `Bearer ${getToken()}` } });
+  const res = await fetch(API + percorso, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
     const d = await res.json().catch(() => null);
     throw new Error(d?.message || 'Impossibile creare il file');

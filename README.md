@@ -29,6 +29,18 @@ cd client && npm install && npm run build
 cd ../server && npm install && npm start   # serve API e frontend dalla porta 4000
 ```
 
+## Pubblicazione su Render con schermata di caricamento (consigliata)
+Sul piano gratuito il server si mette in pausa e per riaccendersi impiega fino a un minuto, mostrando una pagina nera di Render.
+Per mostrare invece il logo e la scritta «Caricamento del server…», la pagina del gestionale va pubblicata a parte come **Static Site** (gratuito, non va mai in pausa):
+
+1. Su Render: **New → Static Site**, stesso repository, branch `main`.
+2. **Root Directory:** `client` · **Build Command:** `npm install && npm run build` · **Publish Directory:** `dist`.
+3. **Environment:** `VITE_API_URL` = indirizzo del server (es. `https://acrsachille-gestionale.onrender.com`).
+4. Dopo la creazione, in **Redirects/Rewrites** aggiungere: Source `/*` · Destination `/index.html` · Action **Rewrite**.
+5. Usare il nuovo indirizzo dello Static Site. Il servizio del server resta com'è.
+
+Senza `VITE_API_URL` la pagina parla con il server dello stesso indirizzo, come prima.
+
 ## Come funziona
 - **Login**: scelta del tipo di account (Educatore / Admin); il server verifica che coincida con quello dell'utente.
 - **Educatori**: registrano nuove iscrizioni, consultano l'elenco, collegano i fratelli e possono modificare tutti i dati e le iscrizioni di qualsiasi ragazzo.
