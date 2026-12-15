@@ -560,3 +560,19 @@ input[type=checkbox], input[type=radio] { width: 1.25rem; height: 1.25rem; min-h
 }
 label.check input[type=checkbox], label.check input[type=radio] { width: 1.25rem; height: 1.25rem; }
 .pick label.check { padding: .3rem 0; }
+
+/* ---------- Schermata mentre il server si riaccende ---------- */
+.risveglio { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .75rem; padding: 2rem 1.5rem; text-align: center; background: var(--ink); color: #fff; }
+.risveglio-logo { width: 110px; height: auto; margin-bottom: .5rem; }
+.risveglio h1 { font-size: 1.5rem; }
+.risveglio-testo { margin: .25rem 0 0; font-size: 1.15rem; font-weight: 600; }
+.risveglio-nota { margin: 0; max-width: 34ch; color: #b9cade; font-size: .95rem; }
+.risveglio-cerchio { width: 38px; height: 38px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .2); border-top-color: var(--sun); margin-top: .5rem; }
+.risveglio-barra { width: min(260px, 70vw); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .15); overflow: hidden; margin-top: .5rem; }
+.risveglio-barra i { display: block; height: 100%; background: var(--sun); transition: width 1s linear; }
+.risveglio-tempo { color: #8fa6bf; font-variant-numeric: tabular-nums; }
+.risveglio .primary { background: var(--sun); color: var(--ink); border-color: var(--sun); margin-top: .5rem; }
+@keyframes risveglio-gira { to { transform: rotate(360deg); } }
+.risveglio-cerchio { animation: risveglio-gira 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .risveglio-cerchio { animation-duration: 3s; } .risveglio-barra i { transition: none; } }
